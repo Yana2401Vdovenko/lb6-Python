@@ -1,0 +1,27 @@
+# Віртуальне середовище
+venv/
+env/
+*/Scripts/
+*/Lib/
+*/bin/
+
+# Python кеш
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Файли середовища
+.env
+
+# IDE (PyCharm / VS Code)
+.idea/
+.vscode/
+
+# Системні файли
+.DS_Store
+Thumbs.db
+
+# Логи
+*.log
+
