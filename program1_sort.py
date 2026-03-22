@@ -1,39 +1,34 @@
-# program1_sort.py
+import re
 
-def custom_sort(lst):
-    def sort_key(word):
-        # Переводимо слово в нижній регістр
-        w = word.lower()
+# Український алфавіт (у правильному порядку)
+ukrainian_alphabet = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'
 
-        # Перевірка: українська чи латиниця
-        if 'а' <= w[0] <= 'я' or w[0] in ['і', 'ї', 'є']:
-            return (0, w)  # українські спочатку
-        else:
-            return (1, w)  # потім латиниця
+def custom_sort_key(word):
+    word_lower = word.lower()
 
-    return sorted(lst, key=sort_key)
+    # Перевірка: українське слово чи латиниця
+    if all(char in ukrainian_alphabet for char in word_lower if char.isalpha()):
+        priority = 0
+        alphabet = ukrainian_alphabet
+    else:
+        priority = 1
+        alphabet = 'abcdefghijklmnopqrstuvwxyz'
 
+    # Формуємо ключ сортування
+    return (priority, [alphabet.index(char) if char in alphabet else -1 for char in word_lower])
 
-# Список (не менше 10)
-my_list = [
-    'English',
-    'інформація',
-    'android',
-    'Windows',
-    'Добрий день',
-    'матриця',
-    'актова зала',
-    'біоресурси',
-    'єдиний',
-    'кава',
-    'Ідея',
-    'Apple'
-]
+# Читання файлу
+with open('text.txt', 'r', encoding='utf-8') as file:
+    text = file.read()
 
-print("Заданий список:")
-print(my_list)
+print("=== ОРИГІНАЛЬНИЙ ТЕКСТ ===")
+print(text)
 
-sorted_list = custom_sort(my_list)
+# Витягуємо слова
+words = re.findall(r'\b\w+\b', text)
 
-print("\nВідсортований список:")
-print(sorted_list)
+# Сортування
+sorted_words = sorted(words, key=custom_sort_key)
+
+print("\n=== ВІДСОРТОВАНІ СЛОВА ===")
+print(sorted_words)

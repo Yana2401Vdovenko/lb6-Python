@@ -1,12 +1,28 @@
-# program3_read_json.py
-
 import json
 
-with open("data.json", "r", encoding="utf-8") as f:
-    data = json.load(f)
+# Словник (10 записів)
+data = {
+    "Шевченко": ["Тарас", "Григорович", 1814],
+    "Франко": ["Іван", "Якович", 1856],
+    "Леся": ["Українка", "Петрівна", 1871],
+    "Костенко": ["Ліна", "Василівна", 1930],
+    "Сковорода": ["Григорій", "Савич", 1722],
+    "Грушевський": ["Михайло", "Сергійович", 1866],
+    "Котляревський": ["Іван", "Петрович", 1769],
+    "Довженко": ["Олександр", "Петрович", 1894],
+    "Забужко": ["Оксана", "Стефанівна", 1960]
+}
 
-print("Дані з файлу:")
+# Запис у файл
+with open("data.json", "w", encoding="utf-8") as file:
+    json.dump(data, file, ensure_ascii=False, indent=4)
 
-for surname, info in data.items():
-    name, patronymic, year = info
-    print(f"{surname} {name} {patronymic}, {year}")
+print("Дані записано у JSON файл.")
+
+# Читання з файлу
+with open("data.json", "r", encoding="utf-8") as file:
+    loaded_data = json.load(file)
+
+print("\n=== ЗЧИТАНІ ДАНІ ===")
+for surname, info in loaded_data.items():
+    print(f"{surname}: {info}")
